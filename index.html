@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Workforce Movement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f0e8;--surface:#fffdf8;--surface-2:#f9f6ef;--ink:#1d2935;--muted:#74808b;--line:#e8e0d3;
+  --navy:#25384d;--navy-2:#344d66;--teal:#3e847d;--teal-soft:#e3f0ed;--coral:#d47d63;--coral-soft:#f7e6df;
+  --gold:#c6a665;--shadow:0 18px 45px rgba(39,49,60,.08);--shadow-soft:0 8px 24px rgba(39,49,60,.05);--radius:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#faf6eb 0,#f4f0e8 42%,#efeae1 100%);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4}
+button,input{font:inherit}
+.container{max-width:1500px;margin:auto;padding:36px 34px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:#fff;font-family:Manrope;font-weight:800;letter-spacing:-.05em;box-shadow:var(--shadow-soft)}
+.brand-text{font-family:Manrope;font-size:14px;font-weight:800;letter-spacing:-.02em}.brand-sub{display:block;color:var(--muted);font-family:"DM Sans";font-size:11px;font-weight:500;margin-top:1px}
+.data-badge{display:flex;gap:9px;align-items:center;padding:9px 12px;border:1px solid rgba(232,224,211,.95);border-radius:999px;background:rgba(255,253,248,.72);color:var(--muted);font-size:11px;font-weight:700;backdrop-filter:blur(10px)}.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#26394f 0%,#344c63 56%,#3b645f 100%);color:#fff;border-radius:34px;padding:42px 44px;box-shadow:0 24px 60px rgba(36,54,71,.2);margin-bottom:22px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.22}.hero:before{width:360px;height:360px;background:var(--gold);right:-140px;top:-170px}.hero:after{width:260px;height:260px;background:var(--teal);left:48%;bottom:-170px}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.45fr .55fr;gap:28px;align-items:end}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#d9e3e8;margin-bottom:9px}.hero h1{font-family:Manrope;font-size:clamp(36px,4vw,58px);letter-spacing:-.045em;line-height:1.02;margin:0 0 14px}.hero p{max-width:760px;margin:0;color:#d5e0e5;font-size:15px;line-height:1.65}.hero-meta{justify-self:end;text-align:right}.hero-meta .big{font-family:Manrope;font-size:34px;font-weight:800;letter-spacing:-.04em}.hero-meta .small{color:#c4d1d7;font-size:11px;margin-top:3px}
+.section{background:rgba(255,253,248,.78);border:1px solid rgba(232,224,211,.95);border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:26px 28px;margin-bottom:18px;backdrop-filter:blur(12px)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.section-head h2{font-family:Manrope;font-size:16px;margin:0;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);font-size:11px}
+.periods{display:grid;grid-template-columns:1fr 72px 1fr;gap:16px;align-items:center}.period{padding:18px 18px 20px;border-radius:22px;background:var(--surface-2);border:1px solid var(--line)}.period-tag{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.period-tag span:first-child{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}.tag-a,.tag-b{padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800}.tag-a{background:var(--coral-soft);color:#a85c46}.tag-b{background:var(--teal-soft);color:#3c6f69}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin:0 0 5px}.field input{width:100%;border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fffdf9;color:var(--ink);outline:none}.field input:focus{border-color:#9eabaf;box-shadow:0 0 0 4px rgba(62,132,125,.08)}
+.vs{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:auto;background:#efe9dc;border:1px solid var(--line);font-family:Manrope;font-size:12px;font-weight:800;color:var(--navy)}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:22px;align-items:end}.filter-group h3{margin:0 0 10px;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{cursor:pointer}.check input{position:absolute;opacity:0;pointer-events:none}.check span{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:#fffdf9;color:#596570;font-weight:700;font-size:12px;transition:.2s}.check span:before{content:"";width:8px;height:8px;border-radius:50%;background:#d5d0c6;transition:.2s}.check input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(37,56,77,.18)}.check input:checked+span:before{background:#d9e8e5}.actions{display:flex;gap:8px;justify-content:flex-end}.btn{border:0;border-radius:13px;padding:10px 13px;cursor:pointer;font-weight:800;font-size:11px}.btn.subtle{background:#eee8dd;color:#5f696f}.btn.primary{background:var(--teal);color:#fff;box-shadow:0 7px 18px rgba(62,132,125,.22)}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.kpi{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:21px 22px 19px;min-height:190px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-40px;bottom:-42px;background:var(--surface-2)}.kpi-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.kpi-formula{font-size:9px;line-height:1.4;color:#4b7470;margin-top:6px;font-weight:800}.kpi-def{font-size:11px;line-height:1.55;color:#6f797f;margin-top:7px;max-width:92%}.kpi-main{display:flex;align-items:baseline;gap:8px;margin:15px 0 6px}.kpi-main .value{font-family:Manrope;font-size:31px;line-height:1;letter-spacing:-.045em}.kpi-main .arrow{color:#aaa99f;font-size:18px}.kpi-main .value.alt{color:var(--navy)}.kpi-periods{display:flex;justify-content:space-between;gap:12px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#96978f;font-weight:800}.kpi-change{font-size:11px;font-weight:800;margin-top:9px}.kpi-change-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#96978f;font-weight:800;margin-right:5px}.positive{color:var(--teal)}.negative{color:var(--coral)}.neutral{color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:18px;margin-bottom:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft)}.chart{padding:25px 26px}.bars-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.legend{display:flex;gap:12px;font-size:10px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}.legend .a{background:var(--coral)}.legend .b{background:var(--teal)}.period-chart{margin-bottom:20px}.period-chart:last-child{margin-bottom:0}.pname{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800}.pname .mini{font-size:10px;color:var(--muted);font-weight:600}.barrow{display:grid;grid-template-columns:92px 1fr 60px;gap:9px;align-items:center;margin:9px 0;font-size:10px}.track{height:9px;background:#eee8de;border-radius:99px;overflow:hidden}.fill-a{height:100%;background:linear-gradient(90deg,#cf8067,#de9279);border-radius:99px}.fill-b{height:100%;background:linear-gradient(90deg,#41867e,#62a39b);border-radius:99px}.barrow strong{text-align:right;font-size:10px}
+.side-panel{padding:25px}.turnover-box{background:linear-gradient(145deg,#f3ede1,#fbf9f4);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}.turn-row{display:flex;justify-content:space-between;align-items:end}.turn-col small{display:block;font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.1em}.turn-col strong{display:block;font-family:Manrope;font-size:34px;letter-spacing:-.05em;margin-top:6px}.turn-arrow{font-family:Manrope;font-size:22px;color:#b5afa3}.insight-line{display:flex;gap:13px;align-items:flex-start;padding-top:4px}.insight-icon{width:32px;height:32px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal);font-weight:900;flex:0 0 auto}.insight-copy h3{margin:0 0 5px;font-family:Manrope;font-size:14px}.insight-copy p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.breakdown{padding:25px 26px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:760px}.table th{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#8d958f;text-align:right;padding:0 10px 11px}.table th:first-child{text-align:left}.table td{padding:14px 10px;border-top:1px solid #eee7dc;text-align:right;font-size:12px}.table td:first-child{text-align:left;font-weight:800}.segment-chip{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800}.mf{background:#eee9df;color:#65706f}.cf{background:#e8eef1;color:#536a78}.investment{background:#efe8f0;color:#7a607d}.gamaya{background:#f7e7df;color:#a25f4d}
+.definitions{padding:25px 26px}.definition-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.def{padding:15px 16px;border:1px solid var(--line);border-radius:18px;background:#fcfaf5}.def h3{font-family:Manrope;font-size:12px;margin:0 0 6px}.def p{margin:0;color:#6e777d;font-size:11px;line-height:1.62}.footer{text-align:center;color:#92958f;font-size:10px;padding-top:8px}.hidden{display:none!important}
+@media(max-width:1100px){.hero-inner{grid-template-columns:1fr}.hero-meta{justify-self:start;text-align:left}.filter-grid{grid-template-columns:1fr 1fr}.actions{justify-content:flex-start}.content-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.container{padding:20px 14px 45px}.topbar{margin-bottom:20px}.hero{padding:28px 24px;border-radius:25px}.hero h1{font-size:38px}.periods{grid-template-columns:1fr}.vs{display:none}.fields,.filter-grid,.definition-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}.section,.chart,.side-panel,.breakdown,.definitions{padding:20px}.section-head{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}.data-badge{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand"><div class="mark">WM</div><div class="brand-text">Workforce Movement<span class="brand-sub">Hiring & turnover intelligence</span></div></div>
+    <div class="data-badge"><span class="dot"></span><span id="dataBadge">Loading data…</span></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">People analytics · comparison workspace</div>
+        <h1>Understand the movement behind your workforce.</h1>
+        <p>Compare any two periods, filter the population you need, and see hiring, separation, headcount movement and turnover in one focused view.</p>
+      </div>
+      <div class="hero-meta"><div class="big" id="heroRecords">—</div><div class="small">employee records in the source data</div></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head"><div><h2>01 · Comparison periods</h2><p>Choose the two windows you want to compare.</p></div><p id="fileStatus">Connecting to data.csv</p></div>
+    <div class="periods">
+      <div class="period"><div class="period-tag"><span>Period A</span><span class="tag-a">Baseline</span></div><div class="fields"><div class="field"><label>From</label><input id="aFrom" type="date"></div><div class="field"><label>To</label><input id="aTo" type="date"></div></div></div>
+      <div class="vs">VS</div>
+      <div class="period"><div class="period-tag"><span>Period B</span><span class="tag-b">Comparison</span></div><div class="fields"><div class="field"><label>From</label><input id="bFrom" type="date"></div><div class="field"><label>To</label><input id="bTo" type="date"></div></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>02 · Workforce filters</h2><p>Checkboxes change the population included in every calculation.</p></div></div>
+    <div class="filter-grid">
+      <div class="filter-group"><h3>Business segment</h3><div class="checks" id="segmentChecks">
+        <label class="check"><input type="checkbox" value="MF" checked><span>MF</span></label>
+        <label class="check"><input type="checkbox" value="CF" checked><span>CF</span></label>
+        <label class="check"><input type="checkbox" value="Investment" checked><span>Investment</span></label>
+        <label class="check"><input type="checkbox" value="Gamaya" checked><span>Gamaya</span></label>
+      </div></div>
+      <div class="filter-group"><h3>Level</h3><div class="checks" id="levelChecks">
+        <label class="check"><input type="checkbox" value="Officer" checked><span>Officer</span></label>
+        <label class="check"><input type="checkbox" value="Senior" checked><span>Senior</span></label>
+        <label class="check"><input type="checkbox" value="Team Leader" checked><span>Team Leader</span></label>
+      </div></div>
+      <div class="actions"><button class="btn subtle" id="all">Select all</button><button class="btn subtle" id="none">Clear</button><button class="btn primary" id="apply">Apply</button></div>
+    </div>
+  </section>
+
+  <section class="kpi-grid" id="kpis"></section>
+
+  <div class="content-grid">
+    <section class="card chart">
+      <div class="bars-head"><div class="section-head" style="margin:0"><div><h2 style="font-family:Manrope;font-size:16px;margin:0">Workforce movement</h2><p style="margin:4px 0 0">How many were active, joined, left, and remained active</p></div></div><div class="legend"><span><i class="a"></i>Period A</span><span><i class="b"></i>Period B</span></div></div>
+      <div id="movement"></div>
+    </section>
+    <section class="card side-panel">
+      <div class="section-head"><div><h2>Decision view</h2><p>Turnover = people who left during the period ÷ average headcount.</p></div></div>
+      <div class="turnover-box"><div class="turn-row"><div class="turn-col"><small>Period A turnover</small><strong id="turnA">—</strong></div><div class="turn-arrow">→</div><div class="turn-col"><small>Period B turnover</small><strong id="turnB">—</strong></div></div></div>
+      <div class="insight-line"><div class="insight-icon">↗</div><div class="insight-copy"><h3 id="insightTitle">Loading insight…</h3><p id="insightText">The insight will update as soon as the data is loaded and your filters are applied.</p></div></div>
+    </section>
+  </div>
+
+  <section class="card breakdown">
+    <div class="section-head"><div><h2>Segment breakdown</h2><p>How many joined, left, and what turnover rate was recorded in each selected segment.</p></div></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Segment</th><th>Joined A</th><th>Joined B</th><th>Separated A</th><th>Separated B</th><th>Turnover A</th><th>Turnover B</th></tr></thead><tbody id="segmentTable"><tr><td colspan="7" style="text-align:center;color:#8d958f;padding:38px">Loading…</td></tr></tbody></table></div>
+  </section>
+
+  <section class="card definitions">
+    <div class="section-head"><div><h2>Definitions & calculation guide</h2><p>These definitions are also shown directly on the KPI cards so the report can be understood without prior knowledge of HR terminology.</p></div></div>
+    <div class="definition-grid">
+      <div class="def"><h3>Opening Headcount</h3><p>How many employees were active on the first day of the selected period. The employee must have joined on or before the period start and must not have terminated before that date.</p></div>
+      <div class="def"><h3>Joined</h3><p>How many employees were hired during the selected period. Their Hiring Date falls between the From and To dates, including both dates.</p></div>
+      <div class="def"><h3>Separated</h3><p>How many employees left during the selected period. Any Termination Date inside the selected period counts, whether the reason is resignation, termination, end of contract, or another exit reason.</p></div>
+      <div class="def"><h3>Closing Headcount</h3><p>Employees who are still active at the <strong>end of the last day</strong> of the selected period. Employees with a Termination Date on or before that day are not included.</p></div>
+      <div class="def"><h3>Net Movement</h3><p>The change in workforce during the selected period: <strong>Joined − Left / Exited</strong>. Positive means the workforce grew; negative means it declined. With the definitions used here, it also equals <strong>Closing Headcount − Opening Headcount</strong>.</p></div>
+      <div class="def"><h3>Average Headcount</h3><p>The average workforce size used to calculate turnover: <strong>(Opening Headcount + Closing Headcount) ÷ 2</strong>.</p></div>
+      <div class="def"><h3>Turnover Rate</h3><p>The percentage of the average workforce that left during the selected period: <strong>Separated ÷ Average Headcount × 100</strong>, where Average Headcount = (Opening + Closing) ÷ 2. The rate is <strong>cumulative for the selected period</strong> and is not annualized. A rate above 100% is possible when the selected period is long and the workforce changes significantly.</p></div>
+      <div class="def"><h3>Comparison Change</h3><p>The arrow and +/- value show the difference from Period A to Period B: <strong>Period B − Period A</strong>. For counts it is a number of employees; for turnover it is shown in <strong>percentage points (pp)</strong>.</p></div>
+      <div class="def"><h3>Business Segment</h3><p>MF, CF, Investment and Gamaya are assigned automatically from the Position value in the source file.</p></div>
+      <div class="def"><h3>Level</h3><p>Officer, Senior and Team Leader are assigned automatically from the Position value and then combined with the selected business segment filters.</p></div>
+    </div>
+  </section>
+  <div class="footer">Turnover is cumulative for each selected period; for month-to-month comparison, choose one full month in each period. · Static GitHub Pages app · Reads <strong>data.csv</strong> from the same folder · No upload step required</div>
+</div>
+<script>
+let rows=[],filtered=[];
+const $=id=>document.getElementById(id);
+function norm(s){return String(s??'').trim().toLowerCase().replace(/\s+/g,' ')}
+function parseDate(s){if(!s)return null;const t=String(s).trim();const m=t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);const d=new Date(t);return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function iso(d){return d?new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10):''}
+function csvParse(text){const out=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(q){if(c==='"'&&n==='"'){cell+='"';i++}else if(c==='"')q=false;else cell+=c}else{if(c==='"')q=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell);out.push(row);row=[];cell=''}else if(c!=='\r')cell+=c}}if(cell.length||row.length){row.push(cell);out.push(row)}if(!out.length)return[];const h=out[0].map(x=>x.trim());return out.slice(1).filter(r=>r.some(x=>x.trim()!=='')).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])))}
+function segment(pos){const p=norm(pos);if(p.includes('investment'))return'Investment';if(p.includes('gamaya'))return'Gamaya';if(p.includes('cf'))return'CF';return'MF'}
+function level(pos){const p=norm(pos);if(p.includes('team leader')||p.includes('teamleader')||p.includes('رئيس مجموعة'))return'Team Leader';if(p.includes('sr. loan officer')||p.includes('sr loan officer'))return'Senior';return'Officer'}
+function activeAtEndOfDay(r,d){const h=parseDate(r['Hiring Date']),t=parseDate(r['Termination Date']);return!!h&&h<=d&&(!t||t>d)}
+function activeBeforePeriod(r,d){const h=parseDate(r['Hiring Date']),t=parseDate(r['Termination Date']);return!!h&&h<d&&(!t||t>=d)}
+function inRange(d,a,b){return!!d&&d>=a&&d<=b}
+function calc(period,data=filtered){const[a,b]=period;let opening=0,closing=0,joined=0,separated=0;data.forEach(r=>{const h=parseDate(r['Hiring Date']),t=parseDate(r['Termination Date']);if(activeBeforePeriod(r,a))opening++;if(inRange(h,a,b))joined++;if(inRange(t,a,b))separated++;if(activeAtEndOfDay(r,b))closing++});const avg=(opening+closing)/2;return{opening,joined,separated,closing,net:joined-separated,avg,turnover:avg?separated/avg*100:0}}
+function delta(a,b,isPct=false){const d=b-a;const cls=d>0?'positive':d<0?'negative':'neutral';return `<span class="${cls}">${d>0?'+':''}${isPct?d.toFixed(1)+' pp':Math.round(d).toLocaleString()}</span>`}
+function periodInputs(){return{a:[new Date($('aFrom').value+'T00:00:00'),new Date($('aTo').value+'T00:00:00')],b:[new Date($('bFrom').value+'T00:00:00'),new Date($('bTo').value+'T00:00:00')]}}
+function render(){if(!rows.length)return;const p=periodInputs(),A=calc(p.a),B=calc(p.b);const cards=[['Opening Headcount · Active Before Period',A.opening,B.opening,0,'Employees who were already active before the selected period started. Hires on the first day are counted as Joined.','Opening = active before period start'],['Joined · Hired During Period',A.joined,B.joined,1,'Employees whose Hiring Date falls within the selected period.','Joined = Hiring Date within period'],['Left / Exited · During Period',A.separated,B.separated,2,'Employees whose Termination Date falls within the selected period. Any termination date counts, regardless of the reason.','Left / Exited = Termination Date within period'],['Closing Headcount · Active at End',A.closing,B.closing,3,'Employees who remained active at the end of the last day of the selected period.','Closing = active at period end'],['Net Movement · Workforce Change',A.net,B.net,4,'How much the workforce changed during the period from hires and exits only. Positive means the workforce grew; negative means it declined.','Net Movement = Joined − Separated'],['Turnover Rate · Exits ÷ Avg. Headcount',A.turnover,B.turnover,5,'The percentage of the average workforce that left during the selected period. It is cumulative for the selected period, not annualized.','Turnover = Separated ÷ Average Headcount']];$('kpis').innerHTML=cards.map((x)=>{const isPct=x[3]===5;return `<div class="kpi"><div class="kpi-label">${x[0]}</div><div class="kpi-def">${x[4]}</div><div class="kpi-formula">${x[5]}</div><div class="kpi-main"><span class="value">${isPct?x[1].toFixed(1)+'%':x[1].toLocaleString()}</span><span class="arrow">→</span><span class="value alt">${isPct?x[2].toFixed(1)+'%':x[2].toLocaleString()}</span></div><div class="kpi-periods"><span>Period A</span><span>Period B</span></div><div class="kpi-change"><span class="kpi-change-label">Change A → B</span>${delta(x[1],x[2],isPct)}</div></div>`}).join('');
+ $('turnA').textContent=A.turnover.toFixed(1)+'%';$('turnB').textContent=B.turnover.toFixed(1)+'%';$('avgA').textContent=A.avg.toLocaleString(undefined,{maximumFractionDigits:0});$('avgB').textContent=B.avg.toLocaleString(undefined,{maximumFractionDigits:0});
+ const max=Math.max(A.opening,A.joined,A.separated,A.closing,B.opening,B.joined,B.separated,B.closing,1);const barset=(label,x,cls)=>`<div class="period-chart"><div class="pname"><span>${label}</span><span class="mini">${x.net>=0?'+':''}${x.net.toLocaleString()} net</span></div>${[['Opening · Active Before',x.opening],['Joined · Hired',x.joined],['Left / Exited',x.separated],['Closing · Active at End',x.closing]].map(v=>`<div class="barrow"><div>${v[0]}</div><div class="track"><div class="${cls}" style="width:${(v[1]/max*100).toFixed(1)}%"></div></div><strong>${v[1].toLocaleString()}</strong></div>`).join('')}</div>`;$('movement').innerHTML=barset('Period A',A,'fill-a')+barset('Period B',B,'fill-b');
+ let title='Workforce movement comparison.';let text=`Period B recorded ${B.joined.toLocaleString()} joined and ${B.separated.toLocaleString()} separated, producing ${B.net>=0?'+':''}${B.net.toLocaleString()} net movement.`;if(B.turnover>A.turnover+.05)title='Turnover increased in Period B.';else if(B.turnover<A.turnover-.05)title='Turnover decreased in Period B.';if(B.net>A.net)text+=` Net growth improved by ${(B.net-A.net).toLocaleString()} versus Period A.`;else if(B.net<A.net)text+=` Net growth was ${(A.net-B.net).toLocaleString()} lower than Period A.`;const aConsistent=(A.closing-A.opening===A.net),bConsistent=(B.closing-B.opening===B.net);if(p.a[1]>=p.b[0]&&p.b[1]>=p.a[0]){title='Overlapping periods selected.';text='The two periods overlap. For a clean comparison, use non-overlapping windows.';}else if(!aConsistent||!bConsistent){title='Review the selected population.';text='The workforce movement check did not reconcile. Joined − Left / Exited should equal Closing Headcount − Opening Headcount.';}$('insightTitle').textContent=title;$('insightText').textContent=text;
+ const segs=['MF','CF','Investment','Gamaya'];$('segmentTable').innerHTML=segs.map(s=>{const d=filtered.filter(r=>segment(r['Position - English'])===s);const x=calc(p.a,d),y=calc(p.b,d);const chip=s.toLowerCase();return `<tr><td><span class="segment-chip ${chip}">${s}</span></td><td>${x.joined.toLocaleString()}</td><td>${y.joined.toLocaleString()}</td><td>${x.separated.toLocaleString()}</td><td>${y.separated.toLocaleString()}</td><td>${x.turnover.toFixed(1)}%</td><td>${y.turnover.toFixed(1)}%</td></tr>`}).join('')}
+function apply(){const seg=[...document.querySelectorAll('#segmentChecks input:checked')].map(x=>x.value),lev=[...document.querySelectorAll('#levelChecks input:checked')].map(x=>x.value);filtered=rows.filter(r=>seg.includes(segment(r['Position - English']))&&lev.includes(level(r['Position - English'])));render()}
+function setDefaults(){const ds=rows.flatMap(r=>[parseDate(r['Hiring Date']),parseDate(r['Termination Date'])]).filter(Boolean).sort((a,b)=>a-b);const latest=ds[ds.length-1]||new Date();const y=latest.getFullYear(),m=latest.getMonth();$('aFrom').value=iso(new Date(y,m-1,1));$('aTo').value=iso(new Date(y,m,0));$('bFrom').value=iso(new Date(y,m,1));$('bTo').value=iso(latest)}
+async function loadData(){try{const res=await fetch('./data.csv?'+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('data.csv not found');const text=await res.text();rows=csvParse(text);$('dataBadge').textContent='Live data · data.csv';$('fileStatus').textContent=`${rows.length.toLocaleString()} records loaded automatically`;$('heroRecords').textContent=rows.length.toLocaleString();setDefaults();apply()}catch(err){$('dataBadge').textContent='Local preview blocked';$('fileStatus').textContent=location.protocol==='file:'?'Open Dashboard.bat for local preview':'Place data.csv beside index.html';$('heroRecords').textContent='—';$('insightTitle').textContent=location.protocol==='file:'?'Open Dashboard.bat to load the CSV automatically':'Could not load data.csv';$('insightText').textContent=location.protocol==='file:'?'Browsers block automatic CSV reads when index.html is opened directly from your computer. The GitHub Pages version loads data.csv automatically from the same folder.':'Make sure the CSV is named data.csv and is in the same GitHub Pages folder as index.html.'}}
+$('apply').onclick=apply;$('all').onclick=()=>{document.querySelectorAll('.check input').forEach(x=>x.checked=true);apply()};$('none').onclick=()=>{document.querySelectorAll('.check input').forEach(x=>x.checked=false);apply()};['aFrom','aTo','bFrom','bTo'].forEach(id=>$(id).addEventListener('change',()=>rows.length&&render()));loadData();
+</script>
+</body>
+</html>
