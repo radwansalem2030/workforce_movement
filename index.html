@@ -143,7 +143,42 @@ function render(){if(!rows.length)return;const p=periodInputs(),A=calc(p.a),B=ca
  const segs=['MF','CF','Investment','Gamaya'];$('segmentTable').innerHTML=segs.map(s=>{const d=filtered.filter(r=>segment(r['Position - English'])===s);const x=calc(p.a,d),y=calc(p.b,d);const chip=s.toLowerCase();return `<tr><td><span class="segment-chip ${chip}">${s}</span></td><td>${x.joined.toLocaleString()}</td><td>${y.joined.toLocaleString()}</td><td>${x.separated.toLocaleString()}</td><td>${y.separated.toLocaleString()}</td><td>${x.turnover.toFixed(1)}%</td><td>${y.turnover.toFixed(1)}%</td></tr>`}).join('')}
 function apply(){const seg=[...document.querySelectorAll('#segmentChecks input:checked')].map(x=>x.value),lev=[...document.querySelectorAll('#levelChecks input:checked')].map(x=>x.value);filtered=rows.filter(r=>seg.includes(segment(r['Position - English']))&&lev.includes(level(r['Position - English'])));render()}
 function setDefaults(){const ds=rows.flatMap(r=>[parseDate(r['Hiring Date']),parseDate(r['Termination Date'])]).filter(Boolean).sort((a,b)=>a-b);const latest=ds[ds.length-1]||new Date();const y=latest.getFullYear(),m=latest.getMonth();$('aFrom').value=iso(new Date(y,m-1,1));$('aTo').value=iso(new Date(y,m,0));$('bFrom').value=iso(new Date(y,m,1));$('bTo').value=iso(latest)}
-async function loadData(){try{const res=await fetch('./data.csv?'+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('data.csv not found');const text=await res.text();rows=csvParse(text);$('dataBadge').textContent='Live data · data.csv';$('fileStatus').textContent=`${rows.length.toLocaleString()} records loaded automatically`;$('heroRecords').textContent=rows.length.toLocaleString();setDefaults();apply()}catch(err){$('dataBadge').textContent='Local preview blocked';$('fileStatus').textContent=location.protocol==='file:'?'Open Dashboard.bat for local preview':'Place data.csv beside index.html';$('heroRecords').textContent='—';$('insightTitle').textContent=location.protocol==='file:'?'Open Dashboard.bat to load the CSV automatically':'Could not load data.csv';$('insightText').textContent=location.protocol==='file:'?'Browsers block automatic CSV reads when index.html is opened directly from your computer. The GitHub Pages version loads data.csv automatically from the same folder.':'Make sure the CSV is named data.csv and is in the same GitHub Pages folder as index.html.'}}
+async function loadData(){
+  const candidates=[];
+  const add=(u)=>{if(u&&!candidates.includes(u))candidates.push(u)};
+  const base=new URL(document.baseURI);
+  const dataUrl=new URL('data.csv',base);
+  dataUrl.searchParams.set('v',Date.now().toString());
+  add(dataUrl.href);
+  const noQuery=new URL('data.csv',base).href;
+  add(noQuery);
+
+  let lastError=null;
+  for(const url of candidates){
+    try{
+      const res=await fetch(url,{cache:'no-store',credentials:'same-origin'});
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text=await res.text();
+      const parsed=csvParse(text);
+      if(!parsed.length) throw new Error('CSV is empty');
+      rows=parsed;
+      $('dataBadge').textContent='Live data · data.csv';
+      $('fileStatus').textContent=`${rows.length.toLocaleString()} records loaded automatically`;
+      $('heroRecords').textContent=rows.length.toLocaleString();
+      setDefaults();
+      apply();
+      return;
+    }catch(err){ lastError=err; }
+  }
+
+  $('dataBadge').textContent='Data connection failed';
+  $('fileStatus').textContent=location.protocol==='file:'?'Use Open Dashboard.bat for local preview':'Could not load data.csv';
+  $('heroRecords').textContent='—';
+  $('insightTitle').textContent=location.protocol==='file:'?'Open Dashboard.bat to load the CSV automatically':'Could not load data.csv';
+  $('insightText').textContent=location.protocol==='file:'
+    ?'Browsers block automatic CSV reads when index.html is opened directly from your computer. The GitHub Pages version loads data.csv automatically from the same folder.'
+    :`The page looked for data.csv beside index.html but the server returned an error. Confirm the file is named exactly data.csv and committed in the same GitHub Pages folder. (${lastError?.message||'unknown error'})`;
+}
 $('apply').onclick=apply;$('all').onclick=()=>{document.querySelectorAll('.check input').forEach(x=>x.checked=true);apply()};$('none').onclick=()=>{document.querySelectorAll('.check input').forEach(x=>x.checked=false);apply()};['aFrom','aTo','bFrom','bTo'].forEach(id=>$(id).addEventListener('change',()=>rows.length&&render()));loadData();
 </script>
 </body>
